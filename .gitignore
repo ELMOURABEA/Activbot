@@ -22,6 +22,9 @@ copilot/fix-625a8842-f69f-44f5-ab5e-0419c895b>>>
 # Test-generated workflows
 activbot/workflows/perf_test_*.yml
 activbot/workflows/workflow_*.yml
+.coverage
+.pytest_cache/
+*.log
 
 # IDEs
 .vscode/

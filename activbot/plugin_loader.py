@@ -70,6 +70,11 @@ class PluginLoader:
         if plugin_class is None and classes_with_execute:
             plugin_class = classes_with_execute[0]
                 
+        from .plugins.base_plugin import BasePlugin
+        for name, obj in inspect.getmembers(module, inspect.isclass):
+            if issubclass(obj, BasePlugin) and obj is not BasePlugin:
+                plugin_class = obj
+                break
         if plugin_class is None:
             raise ValueError(f"No valid plugin class found in {plugin_path}")
             

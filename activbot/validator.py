@@ -15,6 +15,7 @@ except ImportError:
     def validate(instance, schema):
         """Fallback validation function"""
         pass
+    raise ImportError("jsonschema is required for validation. Please install it via 'pip install jsonschema'.")
 
 
 class WorkflowValidator:
@@ -144,6 +145,7 @@ class WorkflowValidator:
             return results
             
         for workflow_file in self._get_workflow_files(use_cache):
+        for workflow_file in self.workflow_dir.glob("*.yml"):
             is_valid, errors = self.validate_workflow(str(workflow_file))
             results[workflow_file.name] = {
                 'valid': is_valid,
@@ -152,12 +154,16 @@ class WorkflowValidator:
             
         return results
         
-    def check_compatibility(self, use_cache: bool = True) -> dict:
+3⁸    def check_compatibility(self, use_cache: bool = True) -> dict:
         """
         Check if workflows are compatible with available plugins.
         
         Args:
             use_cache: If True, use cached workflow file list
+        
+    def check_compatibility(self) -> dict:
+        """
+        Check if workflows are compatible with available plugins.
         
         Returns:
             Compatibility report
@@ -174,6 +180,13 @@ class WorkflowValidator:
         compatibility_report = {}
         
         for workflow_file in self._get_workflow_files(use_cache):
+        plugin_loader = PluginLoader()
+        available_plugins = plugin_loader.load_all_plugins()
+        plugin_types = set(available_plugins.keys())
+        
+        compatibility_report = {}
+        
+        for workflow_file in self.workflow_dir.glob("*.yml"):
             with open(workflow_file, 'r') as f:
                 workflow = yaml.safe_load(f)
                 

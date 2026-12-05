@@ -112,6 +112,11 @@ class WorkflowUpdater:
         suggestions = {}
             
         for workflow_file in self._get_workflow_files(use_cache):
+        
+        if not self.workflow_dir.exists():
+            return suggestions
+            
+        for workflow_file in self.workflow_dir.glob("*.yml"):
             with open(workflow_file, 'r') as f:
                 workflow = yaml.safe_load(f)
                 

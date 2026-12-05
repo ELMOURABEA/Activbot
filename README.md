@@ -138,7 +138,7 @@ activbot:
     workflow_dir: "activbot/workflows"
     plugin_dir: "activbot/plugins"
   auto_update:
-    enabled: true
+    enabled: true 
     check_interval: 3600
 ```
 
@@ -172,6 +172,7 @@ Contributions are welcome! Please:
 ## License
 
 MIT License - Copyright (c) 2025 ELMOURABEA
+MIT License - Copyright (c) 2024 ELMOURABEA
 
 See [LICENSE](LICENSE) for details.
 
@@ -205,3 +206,4 @@ See [LICENSE](LICENSE) for details.
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           subject-digest: ${{ steps.build-and-push.outputs.digest }}
           push-to-registry: true
+          

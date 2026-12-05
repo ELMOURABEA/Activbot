@@ -73,6 +73,8 @@ class WorkflowEngine:
         
         # Execute tasks in dependency order
         for task in sorted_tasks:
+        # Execute tasks in the workflow
+        for task in workflow.get('tasks', []):
             task_result = self._execute_task(task, context)
             results['tasks'].append(task_result)
             
