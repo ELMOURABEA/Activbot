@@ -51,6 +51,25 @@ class PluginLoader:
         
         # Find the plugin class (looks for classes with 'Plugin' in name or 'execute' method)
         plugin_class = None
+        for name, obj in inspect.getmembers(module, inspect.isclass):
+            if 'Plugin' in name or hasattr(obj, 'execute'):
+                plugin_class = obj
+                break
+        # Prioritize classes with 'Plugin' in name for faster discovery
+        plugin_class = None
+        classes_with_execute = []
+        
+        for name, obj in inspect.getmembers(module, inspect.isclass):
+            if 'Plugin' in name:
+                plugin_class = obj
+                break
+            elif hasattr(obj, 'execute'):
+                classes_with_execute.append(obj)
+        
+        # Fallback to first class with execute method
+        if plugin_class is None and classes_with_execute:
+            plugin_class = classes_with_execute[0]
+                
         from .plugins.base_plugin import BasePlugin
         for name, obj in inspect.getmembers(module, inspect.isclass):
             if issubclass(obj, BasePlugin) and obj is not BasePlugin:
